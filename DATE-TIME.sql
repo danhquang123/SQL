@@ -18,7 +18,7 @@ select
 	DATEPART(WEEK,CreationTime) as WEEK
 from Sales.Orders
 
------------- DATEPART ----------------- TRÍCH XUẤT DỮ LIỆU THEO YÊU CẦU NHƯNG DỮ LIỆU LÀ STRING
+------------ DATENAME ----------------- TRÍCH XUẤT DỮ LIỆU THEO YÊU CẦU NHƯNG DỮ LIỆU LÀ STRING
 select
 	OrderID,
 	CreationTime,
