@@ -70,3 +70,27 @@ LEFT JOIN CTE_rankTotalSale ro
     ON c.CustomerID = ro.CustomerID
 LEFT JOIN CTE_customerSegments cs
     ON c.CustomerID = cs.CustomerID
+
+-------------------------------------------------------------------
+with CTE_Level as
+(
+    select
+        EmployeeID,
+        FirstName,
+        ManagerID,
+        1 as level
+    from Sales.Employees
+    where ManagerID is null
+
+    union all
+
+    select
+    e.EmployeeID,
+    e.FirstName,
+    e.ManagerID,
+    level+1
+    from Sales.Employees as e
+    INNER join CTE_Level
+    on e.ManagerID= CTE_Level.EmployeeID   
+)
+select* from CTE_Level
